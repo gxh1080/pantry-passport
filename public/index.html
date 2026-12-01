@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pantry Passport: cook your way around the world, one recipe at a time. Collect a stamp for every cuisine you cook.">
+  <title>Pantry Passport · Travel the world from your kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛂</text></svg>">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="/"><span aria-hidden="true">🛂</span> Pantry Passport</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/recipes" data-nav="recipes">Recipes</a></li>
+        <li><a href="/add" data-nav="add">Add Recipe</a></li>
+        <li><a href="/passport" data-nav="passport">My Passport</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow" id="hello">Welcome, traveler</p>
+        <h1 id="hero-title">Travel the world from your kitchen.</h1>
+        <p class="lead">Every recipe is a trip. Cook a dish, rate it, and collect a passport stamp for its cuisine. Watch your taste profile grow along the way.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/recipes">Start exploring →</a>
+          <a class="btn btn-ghost" href="/passport">Open my passport</a>
+        </div>
+        <form class="greeting" id="nameForm" aria-label="Personalize">
+          <label for="chefName" class="sr-only">Your name</label>
+          <input id="chefName" name="chefName" placeholder="What should we call you, chef?" maxlength="30" autocomplete="given-name">
+          <button class="btn btn-small btn-ghost" type="submit">Save</button>
+        </form>
+      </div>
+      <aside class="hero-passport" aria-label="Passport preview">
+        <p class="eyebrow" style="color:#f2a541">Passport · Pasaporte · 护照</p>
+        <h2>Culinary Passport</h2>
+        <p id="heroPassportText">Stamps collected: …</p>
+        <div class="mini-stamps" id="miniStamps"></div>
+      </aside>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="chapter" aria-labelledby="ch1">
+      <div class="container chapter-grid">
+        <div>
+          <p class="eyebrow">Chapter 1</p>
+          <h2 id="ch1">Every cuisine has a flavor fingerprint</h2>
+          <p>Each recipe is scored on six basic tastes. Average them by cuisine and you get a shape. Pick up to three cuisines to compare.</p>
+          <div class="chip-row" id="cuisineChips" role="group" aria-label="Choose cuisines to compare"></div>
+          <p class="callout" id="flavorInsight">Loading insight…</p>
+        </div>
+        <figure class="card" style="margin:0">
+          <div class="chart-box tall"><canvas id="flavorRadar" aria-label="Radar chart comparing cuisine flavor profiles" role="img"></canvas></div>
+          <figcaption class="muted" style="font-size:.85rem;margin-top:.5rem">Average taste scores (0–10) of the recipes in each cuisine.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="chapter" aria-labelledby="ch2">
+      <div class="container chapter-grid reverse">
+        <div>
+          <p class="eyebrow">Chapter 2</p>
+          <h2 id="ch2">Fast doesn't have to mean boring</h2>
+          <p>Each dot is a recipe: how long it takes vs. how many calories per serving. Bigger dots are spicier. Click a dot to open that recipe.</p>
+          <p class="callout" id="speedInsight">Loading…</p>
+        </div>
+        <figure class="card" style="margin:0">
+          <div class="chart-box tall"><canvas id="timeScatter" aria-label="Bubble chart of cook time vs calories" role="img"></canvas></div>
+          <figcaption class="muted" style="font-size:.85rem;margin-top:.5rem">Cook time (minutes) vs calories per serving. Bubble size = spice level.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="chapter" aria-labelledby="ch3">
+      <div class="container">
+        <p class="eyebrow">Chapter 3</p>
+        <h2 id="ch3">Today's destination</h2>
+        <article class="feature card" id="featured" aria-live="polite">
+          <div class="skeleton" style="min-height:180px"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="latest">
+      <div class="container">
+        <div class="results-bar">
+          <h2 id="latest" style="margin:0">Quick trips (30 minutes or less)</h2>
+          <a href="/recipes?maxTime=30">See all →</a>
+        </div>
+        <div class="recipe-grid" id="quickGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Pantry Passport · Built with Express, MongoDB &amp; Chart.js</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add your own recipe to Pantry Passport and map its flavor fingerprint.">
+  <title>Add a Recipe · Pantry Passport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛂</text></svg>">
+</head>
+<body data-page="add">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="/"><span aria-hidden="true">🛂</span> Pantry Passport</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/recipes" data-nav="recipes">Recipes</a></li>
+        <li><a href="/add" data-nav="add">Add Recipe</a></li>
+        <li><a href="/passport" data-nav="passport">My Passport</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-head">
+      <p class="eyebrow" id="formEyebrow">New destination</p>
+      <h1 id="formTitle">Add a recipe</h1>
+      <p class="muted">Share a dish and map its flavor. Adding your first recipe earns the ✍️ Recipe Author badge.</p>
+    </header>
+
+    <div class="form-layout">
+      <form id="recipeForm" novalidate>
+        <div class="error-box" id="errors" role="alert" hidden></div>
+
+        <fieldset>
+          <legend>The basics</legend>
+          <div class="grid-2">
+            <div class="field"><label for="title">Recipe name *</label><input id="title" name="title" required maxlength="100" placeholder="Grandma's arroz con pollo"></div>
+            <div class="field"><label for="emoji">Emoji</label><input id="emoji" name="emoji" maxlength="8" placeholder="🍲"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="cuisine">Cuisine *</label><input id="cuisine" name="cuisine" list="cuisineList" required maxlength="40" placeholder="Mexican"><datalist id="cuisineList"></datalist></div>
+            <div class="field"><label for="country">Country</label><input id="country" name="country" maxlength="60" placeholder="Mexico"></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label for="time">Total time (min)</label><input id="time" name="time" type="number" min="1" max="1440" value="30"></div>
+            <div class="field"><label for="servings">Servings</label><input id="servings" name="servings" type="number" min="1" max="50" value="4"></div>
+            <div class="field"><label for="difficulty">Difficulty</label><select id="difficulty" name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+          </div>
+          <div class="field"><label for="story">The story behind it</label><textarea id="story" name="story" rows="2" maxlength="600" placeholder="Where does this dish come from? Why do you love it?"></textarea></div>
+          <div class="field"><label for="tags">Tags (comma separated)</label><input id="tags" name="tags" placeholder="comfort, one-pot, family"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ingredients *</legend>
+          <div class="ing-row muted" aria-hidden="true" style="font-size:.8rem;font-weight:600"><span>Amount</span><span>Unit</span><span>Ingredient</span><span></span></div>
+          <div id="ingRows"></div>
+          <button type="button" class="btn btn-ghost btn-small" id="addIng">+ Add ingredient</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Steps *</legend>
+          <label for="steps">One step per line. Mention times like "simmer 10 minutes" and cook mode will offer a timer.</label>
+          <textarea id="steps" name="steps" rows="7" required placeholder="Sauté the onion for 5 minutes.&#10;Add rice and stock; simmer 20 minutes."></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Nutrition per serving</legend>
+          <div class="grid-4">
+            <div class="field"><label for="calories">Calories</label><input id="calories" name="calories" type="number" min="0" value="400"></div>
+            <div class="field"><label for="protein">Protein (g)</label><input id="protein" name="protein" type="number" min="0" value="20"></div>
+            <div class="field"><label for="carbs">Carbs (g)</label><input id="carbs" name="carbs" type="number" min="0" value="40"></div>
+            <div class="field"><label for="fat">Fat (g)</label><input id="fat" name="fat" type="number" min="0" value="15"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="flavor-sliders">
+          <legend>Flavor fingerprint</legend>
+          <p class="muted" style="margin-top:0">Drag the sliders; the radar on the right updates live.</p>
+          <div id="sliders"></div>
+        </fieldset>
+
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit" id="submitBtn">Save recipe</button>
+          <a class="btn btn-ghost" href="/recipes">Cancel</a>
+        </div>
+      </form>
+
+      <aside class="form-preview card" aria-label="Live preview">
+        <p class="eyebrow">Live preview</p>
+        <h2 id="previewTitle" style="font-size:1.4rem">Your recipe</h2>
+        <div class="chart-box"><canvas id="previewRadar" role="img" aria-label="Live flavor radar preview"></canvas></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Pantry Passport · Built with Express, MongoDB &amp; Chart.js</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/add.js"></script>
+</body>
+</html>

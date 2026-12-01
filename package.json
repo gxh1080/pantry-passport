@@ -1,0 +1,19 @@
+{
+  "name": "pantry-passport",
+  "version": "1.0.0",
+  "description": "Pantry Passport - travel the world from your kitchen. A recipe web app with Express, MongoDB, data visualization and gamification.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "mongoose": "^8.8.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your culinary passport: stamps, badges, cooking streaks and your personal taste profile.">
+  <title>My Passport · Pantry Passport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛂</text></svg>">
+</head>
+<body data-page="passport">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="/"><span aria-hidden="true">🛂</span> Pantry Passport</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/recipes" data-nav="recipes">Recipes</a></li>
+        <li><a href="/add" data-nav="add">Add Recipe</a></li>
+        <li><a href="/passport" data-nav="passport">My Passport</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-head">
+      <p class="eyebrow">Your journey so far</p>
+      <h1>My Culinary Passport</h1>
+    </header>
+
+    <section class="passport-top" aria-label="Profile summary">
+      <article class="passport-id">
+        <p class="eyebrow" style="color:#f2a541">Passport holder</p>
+        <h2 id="holder">Chef Traveler</h2>
+        <p id="levelTitle" style="margin:0">Level 1 · Kitchen Rookie</p>
+        <div class="xp-bar" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" id="xpBar"><span id="xpFill" style="width:0"></span></div>
+        <small id="xpText">0 / 100 XP to next level</small>
+        <p id="nextGoal" style="margin-top:1rem;opacity:.85"></p>
+      </article>
+      <div class="kpis">
+        <div class="kpi"><div class="value" id="kStamps">0</div><div class="label">Cuisine stamps</div></div>
+        <div class="kpi"><div class="value" id="kCooks">0</div><div class="label">Meals cooked</div></div>
+        <div class="kpi"><div class="value" id="kStreak">0🔥</div><div class="label">Day streak (best <span id="kBest">0</span>)</div></div>
+        <div class="kpi"><div class="value" id="kBadges">0</div><div class="label">Badges earned</div></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="stampsTitle">
+      <h2 id="stampsTitle">Stamps</h2>
+      <p class="muted">Cook any recipe from a cuisine to stamp it. Faded circles are places you haven't visited yet.</p>
+      <div class="stamps" id="stamps"></div>
+    </section>
+
+    <section class="block" aria-labelledby="badgesTitle">
+      <h2 id="badgesTitle">Badges</h2>
+      <div class="badges" id="badges"></div>
+    </section>
+
+    <section aria-labelledby="chartsTitle">
+      <h2 id="chartsTitle">Travel log, visualized</h2>
+      <div id="emptyCharts" class="card empty" hidden>
+        <p class="big">🧳</p>
+        <p>Your passport is empty. Cook something and log it, or load a sample journey to see the charts in action.</p>
+        <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-primary" href="/recipes">Find a recipe</a>
+          <button class="btn btn-ghost" id="demoBtn" type="button">Load sample journey</button>
+        </div>
+      </div>
+      <div class="dash-grid" id="charts">
+        <figure class="card" style="margin:0">
+          <h3>Cooking activity · last 14 days</h3>
+          <div class="chart-box"><canvas id="activityChart" role="img" aria-label="Bar chart of meals cooked per day over the last 14 days"></canvas></div>
+        </figure>
+        <figure class="card" style="margin:0">
+          <h3>Meals by cuisine</h3>
+          <div class="chart-box"><canvas id="cuisineChart" role="img" aria-label="Chart of meals cooked by cuisine"></canvas></div>
+        </figure>
+        <figure class="card" style="margin:0">
+          <h3>Your taste profile</h3>
+          <div class="chart-box"><canvas id="tasteChart" role="img" aria-label="Radar chart of the average flavors you cook"></canvas></div>
+          <figcaption class="muted" id="tasteCaption" style="font-size:.85rem"></figcaption>
+        </figure>
+        <figure class="card" style="margin:0">
+          <h3>Macros of everything you've cooked</h3>
+          <div class="chart-box"><canvas id="macroChart" role="img" aria-label="Doughnut chart of total protein, carbs and fat cooked"></canvas></div>
+          <figcaption class="muted" id="macroCaption" style="font-size:.85rem"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block card" aria-labelledby="historyTitle">
+      <h2 id="historyTitle">Recent entries</h2>
+      <ul class="history" id="history"></ul>
+      <button class="btn btn-danger btn-small" id="resetBtn" type="button" style="margin-top:1rem">Reset my passport</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Pantry Passport · Built with Express, MongoDB &amp; Chart.js</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/passport.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse world recipes by cuisine, time and difficulty, or find what you can cook with what's in your pantry.">
+  <title>Recipes · Pantry Passport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛂</text></svg>">
+</head>
+<body data-page="recipes">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="/"><span aria-hidden="true">🛂</span> Pantry Passport</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/recipes" data-nav="recipes">Recipes</a></li>
+        <li><a href="/add" data-nav="add">Add Recipe</a></li>
+        <li><a href="/passport" data-nav="passport">My Passport</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-head">
+      <p class="eyebrow">Departures board</p>
+      <h1>Where are we cooking today?</h1>
+    </header>
+
+    <div class="browse">
+      <aside class="filters" aria-label="Filters">
+        <form class="card" id="filterForm" role="search">
+          <div class="field">
+            <label for="q">Search</label>
+            <input id="q" name="q" type="search" placeholder="Tacos, noodles, garlic…">
+          </div>
+          <div class="field">
+            <label for="cuisine">Cuisine</label>
+            <select id="cuisine" name="cuisine"><option value="">All cuisines</option></select>
+          </div>
+          <div class="field">
+            <label for="maxTime">Max time: <output id="maxTimeOut" for="maxTime">Any</output></label>
+            <input id="maxTime" name="maxTime" type="range" min="10" max="90" step="5" value="90">
+          </div>
+          <div class="field">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty">
+              <option value="">Any</option><option>Easy</option><option>Medium</option><option>Hard</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="">Featured</option>
+              <option value="quickest">Quickest</option>
+              <option value="calories">Lightest</option>
+              <option value="rating">Top rated</option>
+              <option value="popular">Most cooked</option>
+              <option value="title">A–Z</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+          <label style="display:flex;gap:.5rem;align-items:center;font-weight:500">
+            <input type="checkbox" id="favOnly"> Show my favorites only ❤️
+          </label>
+          <button type="reset" class="btn btn-ghost btn-small" style="margin-top:1rem">Clear filters</button>
+        </form>
+
+        <form class="card" id="pantryForm" aria-labelledby="pantryTitle">
+          <h2 id="pantryTitle" style="font-size:1.2rem">🧺 Pantry matcher</h2>
+          <p class="muted" style="font-size:.9rem;margin-top:0">List what you have and we'll rank recipes by how much you can already make.</p>
+          <label for="pantry" class="sr-only">Ingredients you have</label>
+          <textarea id="pantry" rows="3" placeholder="eggs, garlic, onion, rice, tomatoes"></textarea>
+          <div style="display:flex;gap:.5rem;margin-top:.6rem">
+            <button class="btn btn-primary btn-small" type="submit">Match my pantry</button>
+            <button class="btn btn-ghost btn-small" type="button" id="pantryClear">Clear</button>
+          </div>
+        </form>
+      </aside>
+
+      <section aria-labelledby="resultsTitle">
+        <div class="results-bar">
+          <h2 id="resultsTitle" style="margin:0;font-size:1.3rem" aria-live="polite">Loading recipes…</h2>
+        </div>
+        <div class="recipe-grid" id="grid">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Pantry Passport · Built with Express, MongoDB &amp; Chart.js</div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/recipes.js"></script>
+</body>
+</html>
