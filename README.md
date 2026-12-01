@@ -4,7 +4,7 @@
 
 **Stack:** Node.js · Express · MongoDB (Mongoose) · Chart.js · HTML/CSS/vanilla JS · deployed on Render
 
-**Live site:** `https://<your-app>.onrender.com` *(add your link after deploying)*
+**Live site:** https://pantry-passport.onrender.com
 
 ---
 
